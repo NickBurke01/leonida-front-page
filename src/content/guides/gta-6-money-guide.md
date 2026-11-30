@@ -4,8 +4,9 @@ description: "Every GTA 6 money method ranked on one scale: what it pays, how lo
 category: money
 date: 2026-11-26
 updated: 2026-11-29
-image: /images/placeholders/guide-money.webp
-imageAlt: "Leonida Front Page money guide artwork"
+image: /images/guides/gta-6-money-guide.webp
+imageAlt: "BEST Money Making Methods in GTA 6 (Every One Ranked): the Leonida Front Page video"
+youtubeId: qanycZ92ktg
 placeholder: false
 featured: true
 faq:
@@ -23,7 +24,7 @@ faq:
 
 Most GTA 6 money guides can't agree on anything. One says a bank vault pays up to $205,000, another says $65,000. So we went through every guide, every documented run and every payout screen we could find, and put every method on the same scale: **what it pays, how long it takes, and what you lose when it goes wrong.**
 
-This is the companion to our video, *BEST Money Making Methods in GTA 6 (Every One Ranked)*, with every number and where it came from. No glitches (Rockstar patches them), and no story spoilers past the chapter each method unlocks.
+This is the companion to our video, [*BEST Money Making Methods in GTA 6 (Every One Ranked)*](https://www.youtube.com/watch?v=qanycZ92ktg), with every number and where it came from. No glitches (Rockstar patches them), and no story spoilers past the chapter each method unlocks.
 
 ## The ranking
 

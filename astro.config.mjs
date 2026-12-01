@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = 'https://leonidafrontpage.netlify.app';
+const SITE_URL = 'https://leonidafrontpage.com';
 
 /**
  * Pages marked `placeholder: true` or `draft: true` stay out of the sitemap (and carry noindex),

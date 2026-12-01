@@ -1,7 +1,7 @@
 ---
 # HOW TO ADD A NEWS POST
 # 1. Copy this file in the same folder and rename it, e.g. "patch-1-02-explained.md".
-#    The file name becomes the address: leonidafrontpage.netlify.app/news/patch-1-02-explained/
+#    The file name becomes the address: leonidafrontpage.com/news/patch-1-02-explained/
 # 2. Fill in the fields, write the post below the second "---" line, save, and push.
 # The newest post (by date) becomes the lead story automatically.
 

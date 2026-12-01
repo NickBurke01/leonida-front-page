@@ -16,7 +16,7 @@ Loaded automatically by Claude in every session on this repo. Sources: this repo
 **Open conflict:** the Playbook doc says the opposite (LeonidaFrontPage = Justin's daily Shorts; LeonidaFP = Nick's weekly long videos), and the Episode Format doc lists the long-video channel as Unknown. Confirm with Nick before changing anything that depends on which channel is which.
 
 ## The website (this repo)
-- Astro 7 static site, Pagefind search, hosted on Netlify: https://leonidafrontpage.netlify.app (name must stay `leonidafrontpage`, never `frontpageleonida`). Possible later domain: leonidafrontpage.com.
+- Astro 7 static site, Pagefind search, main address **https://leonidafrontpage.com** (bought at GoDaddy, primary domain in Netlify; Netlify still hosts it). Netlify project name stays `leonidafrontpage` (never `frontpageleonida`); the old leonidafrontpage.netlify.app address forwards to the .com.
 - All brand/channel values live in `src/config/site.ts` only. Look: `src/config/theme.ts` (Broadsheet / Night Desk) and the top of `src/styles/global.css`. Brand images: `npm run brand` from `brand/`.
 - Self-updating: newest long video becomes the front-page lead; Shorts shown only if ≥1,000 views and above the channel median (`TOP_SHORTS`).
 - `.github/workflows/check-youtube.yml`: every 48 h (~6am Central) checks both channels' RSS against `/latest.json` and calls the Netlify build hook (`NETLIFY_BUILD_HOOK` secret) only on a new upload.

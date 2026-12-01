@@ -2,7 +2,7 @@
 
 The official site for **Leonida Front Page**, the "everything GTA 6" brand: guides, secrets, news and a GTA 6 database, built to send people to the YouTube channels.
 
-- **Live address:** https://leonidafrontpage.netlify.app
+- **Live address:** https://leonidafrontpage.com
 - **Long-form channel:** https://www.youtube.com/@FrontPageLeonida
 - **Daily Shorts:** https://www.youtube.com/@LeonidaFP
 
@@ -22,7 +22,7 @@ You never edit the site to add a video.
 
 ### Add a guide
 1. Open `src/content/guides/` and copy `_TEMPLATE.md`.
-2. Rename the copy, using lowercase words joined by dashes, e.g. `best-boats-gta-6.md`. That name becomes the address: `leonidafrontpage.netlify.app/guides/best-boats-gta-6/`.
+2. Rename the copy, using lowercase words joined by dashes, e.g. `best-boats-gta-6.md`. That name becomes the address: `leonidafrontpage.com/guides/best-boats-gta-6/`.
 3. Fill in the lines at the top (title, description, category, date) and write the guide underneath. Use `##` for section headings; they appear in the page's contents bar automatically.
 4. Save and publish (see **Publish a change** below).
 
@@ -98,13 +98,13 @@ To check that it's running: **GitHub → Actions** shows every run and what it d
 Netlify picks up the signup form on the first deploy. Signups appear under **Netlify → your site → Forms → newsletter**. You can export them as a CSV any time. To send emails you'll later want a mailing tool; that's your call when the list grows.
 
 ### 4. Google Search Console (launch day)
-1. Go to https://search.google.com/search-console → **Add property → URL prefix** → `https://leonidafrontpage.netlify.app`.
+1. Go to https://search.google.com/search-console → **Add property → URL prefix** → `https://leonidafrontpage.com`.
 2. Verify with the **HTML tag** method: copy the `content="…"` code and give it to Claude (or add `<meta name="google-site-verification" content="…" />` in `src/layouts/BaseLayout.astro`), publish, then click Verify.
 3. **Sitemaps** → submit `sitemap-index.xml`.
 4. On Sundays, check **Performance** to see what people search for, and make more of what works.
 
-### 5. Custom domain later (`leonidafrontpage.com`)
-Buy it (your decision), then **Netlify → Domain management → Add a domain** and follow the steps. Afterwards, update `url` in `src/config/site.ts` and `SITE_URL` in `astro.config.mjs` to the new address.
+### 5. Custom domain (`leonidafrontpage.com`): done
+Bought at GoDaddy and set as the **primary domain** in Netlify. GoDaddy DNS: an `A` record for `@` pointing to `75.2.60.5` and a `CNAME` for `www` pointing to `leonidafrontpage.netlify.app`. The old netlify.app address forwards to the .com. `url` in `src/config/site.ts` and `SITE_URL` in `astro.config.mjs` already use the .com.
 
 ---
 

@@ -1,4 +1,4 @@
-# Netlify settings for leonidafrontpage.netlify.app
+# Netlify settings for leonidafrontpage.com
 [build]
   command = "npm run build"
   publish = "dist"

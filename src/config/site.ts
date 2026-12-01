@@ -6,7 +6,7 @@
 export const SITE = {
   name: 'Leonida Front Page',
   /** Live address. Must stay one word, in brand order: leonida → front → page. */
-  url: 'https://leonidafrontpage.netlify.app',
+  url: 'https://leonidafrontpage.com',
   tagline: 'Shorts give you the headline. We give you the complete picture.',
   shortDescription: 'GTA 6 guides, secrets and news from the front page of Leonida.',
   description:

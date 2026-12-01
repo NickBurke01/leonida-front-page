@@ -29,7 +29,7 @@ jobs:
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
           FORCE: ${{ inputs.force == true }}
-          SITE_URL: https://leonidafrontpage.netlify.app
+          SITE_URL: https://leonidafrontpage.com
           LONG_CHANNEL: UCYQrsIQpKIGQuLw9PMO68nw
           SHORTS_CHANNEL: UCDgujTykhKXMQbi8-mmuncQ
         run: |

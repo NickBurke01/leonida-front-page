@@ -1,7 +1,7 @@
 ---
 # HOW TO ADD A GUIDE
 # 1. Copy this file in the same folder and rename it, e.g. "best-boats-gta-6.md".
-#    The file name becomes the address: leonidafrontpage.netlify.app/guides/best-boats-gta-6/
+#    The file name becomes the address: leonidafrontpage.com/guides/best-boats-gta-6/
 #    (use lowercase words joined by dashes). Files starting with "_" are ignored.
 # 2. Fill in the fields below, write the guide under the second "---" line, save, and push.
 

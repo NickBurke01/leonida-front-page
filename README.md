@@ -3,7 +3,7 @@
 The official site for **Leonida Front Page**, the "everything GTA 6" brand: guides, secrets, news and a GTA 6 database, built to send people to the YouTube channels.
 
 - **Live address:** https://leonidafrontpage.com
-- **Long-form channel:** https://www.youtube.com/@FrontPageLeonida
+- **Long-form channel:** https://www.youtube.com/@Leonida-FP
 - **Daily Shorts:** https://www.youtube.com/@LeonidaFP
 
 It's a fast static site (Astro), hosted free on Netlify, and it **updates itself** when new videos are uploaded.

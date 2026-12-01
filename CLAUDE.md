@@ -10,7 +10,7 @@ Loaded automatically by Claude in every session on this repo. Sources: this repo
 ### Channels (as configured on the website)
 | Role | Name | Handle | Channel ID |
 |---|---|---|---|
-| Long form | Leonida Front Page | @FrontPageLeonida | UCYQrsIQpKIGQuLw9PMO68nw |
+| Long form | Leonida Front Page | @Leonida-FP | UCYQrsIQpKIGQuLw9PMO68nw |
 | Daily Shorts | Leonida FP | @LeonidaFP | UCDgujTykhKXMQbi8-mmuncQ |
 
 **Open conflict:** the Playbook doc says the opposite (LeonidaFrontPage = Justin's daily Shorts; LeonidaFP = Nick's weekly long videos), and the Episode Format doc lists the long-video channel as Unknown. Confirm with Nick before changing anything that depends on which channel is which.

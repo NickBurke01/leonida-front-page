@@ -43,8 +43,8 @@ const uploads = (channelId: string, prefix: 'UU' | 'UULF' | 'UUSH') => prefix + 
 export const LONG: Channel = {
   key: 'long',
   name: 'Leonida Front Page',
-  handle: '@FrontPageLeonida',
-  url: 'https://www.youtube.com/@FrontPageLeonida',
+  handle: '@Leonida-FP',
+  url: 'https://www.youtube.com/@Leonida-FP',
   channelId: 'UCYQrsIQpKIGQuLw9PMO68nw',
   playlistPreferred: uploads('UCYQrsIQpKIGQuLw9PMO68nw', 'UULF'),
   playlistAll: uploads('UCYQrsIQpKIGQuLw9PMO68nw', 'UU'),

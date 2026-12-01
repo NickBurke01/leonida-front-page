@@ -1,4 +1,4 @@
-# Every 48 hours: look at both YouTube channels (@FrontPageLeonida long form, @LeonidaFP Shorts) for a new upload.
+# Every 48 hours: look at both YouTube channels (@Leonida-FP long form, @LeonidaFP Shorts) for a new upload.
 # The site only rebuilds when there IS a new video or Short; otherwise nothing happens.
 # Top Shorts rankings (the high performers) refresh with each rebuild.
 name: Check YouTube for new uploads

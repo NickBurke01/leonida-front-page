@@ -18,7 +18,7 @@ You never edit the site to add a video.
 - **Long-form videos:** the newest upload becomes the front-page lead story automatically.
 - **Shorts:** only high performers are shown (at least 1,000 views *and* above the channel's typical Short), ranked by views. Change the rules in `src/config/site.ts` under `TOP_SHORTS`.
 - **Every 48 hours** (about 6am Central) a free GitHub check looks at **both channels** (long form and Shorts) for a new upload and asks Netlify to rebuild **only when there is one**. Each rebuild refreshes the lead story and re-ranks the high-performing Shorts.
-- **Website reviews happen once a month**: a Claude cloud routine runs on the 1st (16:00 UTC, about 10am Central) and opens a **"Monthly website review" pull request** with its report (`docs/reviews/YYYY-MM.md`) and any small fixes. Nothing goes live until you merge it. Manage it at https://claude.ai/code/routines. Everything else changes only when you decide.
+- **Website reviews happen once a month**, done by **Muse** (our AI research and website agent) on the 1st: it checks every page, link and video, proposes small fixes as a **"Monthly website update" pull request**, and writes a monthly report. Nothing goes live until you merge it. The report's "what changed" section becomes the public patch notes. Everything else changes only when you decide.
 
 ### Add a guide
 1. Open `src/content/guides/` and copy `_TEMPLATE.md`.

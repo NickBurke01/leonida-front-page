@@ -20,7 +20,7 @@ Loaded automatically by Claude in every session on this repo. Sources: this repo
 - All brand/channel values live in `src/config/site.ts` only. Look: `src/config/theme.ts` (Broadsheet / Night Desk) and the top of `src/styles/global.css`. Brand images: `npm run brand` from `brand/`.
 - Self-updating: newest long video becomes the front-page lead; Shorts shown only if ≥1,000 views and above the channel median (`TOP_SHORTS`).
 - `.github/workflows/check-youtube.yml`: every 48 h (~6am Central) checks both channels' RSS against `/latest.json` and calls the Netlify build hook (`NETLIFY_BUILD_HOOK` secret) only on a new upload.
-- Monthly review: a Claude cloud routine on the 1st (16:00 UTC) opens a "Monthly website review" PR (`docs/reviews/YYYY-MM.md`). Nothing goes live until merged.
+- Monthly review: done by **Muse** (Nick's research and website agent) since 2026-12-01, on the 1st: it checks the site, proposes small fixes as a "Monthly website update" PR (never merges), and writes a monthly report that ChatGPT turns into patch notes for X. The old Claude cloud routine is paused. Nothing goes live until merged.
 - Content: guides `src/content/guides/` and news `src/content/news/` (copy `_TEMPLATE.md`; `placeholder: false` to publish). Database (vehicles, weapons, characters, checklist as JSON; missions as MD): copy `_EXAMPLE`, **confirmed facts only**, set `confirmedIn` and `lastVerified`, stats 0-100, spoilers behind `spoiler: true`. A section appears only once it has an entry.
 - Attach video with `youtubeId: <11 chars>`. Newsletter signups: Netlify Forms → `newsletter`. Contact email and TikTok/X links still empty.
 - Commands: `npm run dev`, `npm run dev:live` (sample data), `npm run build`.

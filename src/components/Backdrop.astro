@@ -1,0 +1,410 @@
+---
+/**
+ * "Vice Sunset" full-page background: original artwork drawn in code (no Rockstar art).
+ * It sits behind everything, and as you scroll the sunset turns to night and stars come out.
+ * Each tab gets its own scene on top of the sunset (which tab gets which: src/config/theme.ts).
+ */
+import type { Scene } from '~/config/theme';
+
+interface Props {
+  scene: Scene;
+  /** Darker veil for long reading pages (guides and news articles). */
+  reading?: boolean;
+}
+const { scene, reading = false } = Astro.props;
+
+// Deterministic skyline (same every build): building widths, heights and lit windows.
+let seed = 11;
+const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const skyline: { x: number; w: number; h: number; lit: { x: number; y: number }[] }[] = [];
+for (let x = 0; x < 1600; ) {
+  const tall = x > 520 && x < 1080;
+  const w = 36 + Math.round(rnd() * 64);
+  const h = (tall ? 150 : 60) + Math.round(rnd() * (tall ? 230 : 120));
+  const lit: { x: number; y: number }[] = [];
+  for (let wy = 400 - h + 12; wy < 392; wy += 16) for (let wx = x + 7; wx < x + w - 9; wx += 12) if (rnd() > 0.7) lit.push({ x: wx, y: wy });
+  skyline.push({ x, w, h, lit });
+  x += w + 3;
+}
+
+const pins = [
+  [14, 30], [22, 52], [34, 40], [80, 34], [88, 58], [72, 48], [10, 72], [92, 80], [62, 70], [28, 82],
+] as const;
+const cash = [
+  [6, 20, -18], [16, 64, 22], [84, 26, 12], [92, 60, -26], [74, 84, 30], [24, 90, -8], [58, 12, 16],
+] as const;
+---
+<div class:list={['bd', `bd--${scene}`, { 'bd--reading': reading }]} aria-hidden="true">
+  <div class="bd__sky"></div>
+  <div class="bd__sun"></div>
+  {(scene === 'guides' || scene === 'channels') && (
+    <svg class="bd__city" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
+    {skyline.map((b) => (
+      <g>
+        <rect x={b.x} y={400 - b.h} width={b.w} height={b.h} fill="#1a0833" />
+        {b.lit.map((l) => <rect x={l.x} y={l.y} width="5" height="7" fill={(l.x + l.y) % 4 === 0 ? '#3dd2cc' : '#fab83c'} fill-opacity="0.6" />)}
+      </g>
+    ))}
+  </svg>
+  )}
+  <div class="bd__sea"></div>
+
+
+  {scene === 'map' && (
+    <>
+      <div class="bd__grid"></div>
+      <svg class="bd__routes" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <path d="M60 760 C300 640 420 700 560 560 S900 420 1100 520 1460 380 1560 300" />
+        <path d="M120 300 C320 360 420 260 640 300 S980 220 1180 260" />
+      </svg>
+      {pins.map(([x, y], i) => (
+        <span class="bd__pin" style={`left:${x}%;top:${y}%;--i:${i};--c:${['#3dd2cc', '#ff3d78', '#fab83c'][i % 3]}`}></span>
+      ))}
+    </>
+  )}
+
+  {scene === 'guides' && (
+    <>
+      <span class="bd__neon bd__neon--a">$</span>
+      <span class="bd__neon bd__neon--b">$</span>
+      {cash.map(([x, y, r], i) => (
+        <span class="bd__cash" style={`left:${x}%;top:${y}%;--r:${r}deg;--i:${i}`}></span>
+      ))}
+    </>
+  )}
+
+  {scene === 'news' && (
+    <>
+      <div class="bd__dots"></div>
+      <div class="bd__lights"></div>
+    </>
+  )}
+
+  {scene === 'channels' && (
+    <>
+      <div class="bd__billboard">
+        <span class="bd__screen"><span>ON AIR</span></span>
+        <span class="bd__pole"></span>
+      </div>
+      <div class="bd__scan"></div>
+    </>
+  )}
+
+  {scene === 'road' && (
+    <>
+      <svg class="bd__road" viewBox="0 0 1600 900" preserveAspectRatio="none">
+        <polygon points="760,0 840,0 1600,900 0,900" fill="#12052a" />
+        <path class="bd__lane" d="M800 10 L800 900" />
+        <path class="bd__trail bd__trail--r" d="M770 20 L180 900" />
+        <path class="bd__trail bd__trail--w" d="M830 20 L1420 900" />
+      </svg>
+    </>
+  )}
+
+  {(scene === 'home' || scene === 'news' || scene === 'road') && (
+    <svg class="bd__palms" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <g fill="#0a031b">
+      <path d="M120 900 C130 760 150 640 190 520 L204 524 C168 640 150 760 146 900Z" />
+      <path d="M196 520c-60-30-130-20-190 20 60-18 120-20 168-4-70 0-130 30-170 80 50-40 120-60 180-56-40 30-70 80-80 130 30-50 70-90 110-110 0 50 10 100 40 140-14-50-14-100 0-150 30 40 80 70 130 80-40-24-74-60-90-100 60 10 120 0 160-30-60 14-120 10-160-14 40-30 90-44 140-44-60-12-120 0-160 30z" />
+      <path d="M1440 900 C1450 740 1440 610 1400 470 L1386 474 C1418 610 1424 740 1414 900Z" />
+      <path d="M1394 470c60-34 132-30 194 6-62-14-122-12-168 8 70-4 132 22 176 70-54-36-124-52-184-44 42 28 76 76 90 124-34-48-76-84-118-102 4 50-4 100-32 142 12-52 10-102-6-150-28 42-76 74-126 88 38-26 70-64 84-106-60 14-120 6-162-22 60 10 120 2 162-24-42-28-92-40-142-38 60-14 122-4 164 24z" />
+      <path d="M60 900 C66 820 80 760 104 700 L114 704 C94 764 82 822 80 900Z" />
+      <path d="M108 700c-40-20-86-14-126 12 40-12 80-12 112-2-46 0-86 20-112 52 34-26 80-40 120-36-26 20-46 52-52 86 20-32 46-58 72-72 0 34 6 66 26 92-10-32-10-66 0-98 20 26 52 46 86 52-26-16-48-40-58-66 40 6 78 0 104-20-40 10-78 6-104-10 26-20 58-28 92-28-40-8-80 0-104 20z" />
+    </g>
+  </svg>
+  )}
+
+  <div class="bd__night"></div>
+  <div class="bd__scrim"></div>
+</div>
+
+<script>
+  // Scroll progress, 0 at the top of the page and 1 at the bottom, drives the sunset-to-night change.
+  const root = document.documentElement;
+  let queued = false;
+  const update = () => {
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    root.style.setProperty('--sp', String(Math.min(1, Math.max(0, scrollY / max))));
+    queued = false;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>
+
+<style>
+  .bd {
+    --p: var(--sp, 0);
+    --horizon: 64%;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bd > * {
+    position: absolute;
+  }
+  /* Full-screen by default; any layer can set its own position (zero specificity, so it never wins). */
+  :where(.bd > *) {
+    inset: 0;
+  }
+
+  /* ---------- Shared sunset ---------- */
+  .bd__sky {
+    background: linear-gradient(180deg, #14062e 0%, #3a0f4d 22%, #9a2065 42%, #e7594f 56%, #fab83c 63%, #fab83c 64%);
+    transform: translateY(calc(var(--p) * -8%));
+  }
+  .bd__sun {
+    inset: auto;
+    left: 68%;
+    top: calc(var(--horizon) - 22vmin + var(--p) * 14vmin);
+    width: 44vmin;
+    height: 44vmin;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffe27a, #fab83c 45%, #e7594f 80%, #d10a4e);
+    -webkit-mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 62%, transparent 62% 67%, #000 67% 73%, transparent 73% 79%, #000 79% 85%, transparent 85% 92%, #000 92%);
+    mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 62%, transparent 62% 67%, #000 67% 73%, transparent 73% 79%, #000 79% 85%, transparent 85% 92%, #000 92%);
+  }
+  .bd__sea {
+    top: var(--horizon);
+    background:
+      repeating-linear-gradient(180deg, rgb(250 184 60 / 0.22) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #3a0f4d, #14062e 60%, #0a031b);
+  }
+  .bd__palms {
+    width: 100%;
+    height: 100%;
+    transform: translateY(calc(var(--p) * 6%));
+  }
+  /* Night falls as you scroll: the sky darkens and stars come out. */
+  .bd__night {
+    opacity: calc(var(--p) * 0.9);
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 28% 8%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 22%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 62% 12%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 26%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 6%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 34%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 4%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 40%, #fdf2d8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 36% 30%, #fdf2d8 50%, transparent 51%),
+      linear-gradient(180deg, rgb(10 3 27 / 0.85), rgb(13 5 34 / 0.7) 60%, rgb(10 3 27 / 0.9));
+  }
+  /* Readability veil: darker behind the content column, lighter at the edges. */
+  .bd__scrim {
+    background: linear-gradient(90deg, rgb(10 3 27 / 0.15), rgb(10 3 27 / 0.6) 16%, rgb(10 3 27 / 0.68) 50%, rgb(10 3 27 / 0.6) 84%, rgb(10 3 27 / 0.15));
+  }
+  .bd--reading .bd__scrim {
+    background: linear-gradient(90deg, rgb(10 3 27 / 0.3), rgb(10 3 27 / 0.8) 18%, rgb(10 3 27 / 0.84) 50%, rgb(10 3 27 / 0.8) 82%, rgb(10 3 27 / 0.3));
+  }
+  @media (max-width: 860px) {
+    .bd__scrim {
+      background: rgb(10 3 27 / 0.62);
+    }
+    .bd--reading .bd__scrim {
+      background: rgb(10 3 27 / 0.8);
+    }
+  }
+
+  /* ---------- Map: chart grid, routes and pins ---------- */
+  .bd--map .bd__grid {
+    background:
+      repeating-linear-gradient(0deg, rgb(61 210 204 / 0.12) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(90deg, rgb(61 210 204 / 0.12) 0 1px, transparent 1px 60px);
+    -webkit-mask: linear-gradient(180deg, transparent, #000 30%, #000);
+    mask: linear-gradient(180deg, transparent, #000 30%, #000);
+    transform: translateY(calc(var(--p) * -60px));
+  }
+  .bd--map .bd__routes {
+    width: 100%;
+    height: 100%;
+  }
+  .bd--map .bd__routes path {
+    fill: none;
+    stroke: #fab83c;
+    stroke-width: 3;
+    stroke-dasharray: 12 12;
+    stroke-opacity: 0.55;
+    stroke-dashoffset: calc(var(--p) * -400px);
+  }
+  .bd--map .bd__pin {
+    inset: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 18px 4px var(--c);
+    /* Pins light up one after another as you scroll. */
+    opacity: clamp(0.35, calc(var(--p) * 10 - var(--i) + 1), 1);
+  }
+  .bd--map .bd__pin::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border: 2px solid var(--c);
+    border-radius: 50%;
+    animation: bd-ping 2.6s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.3s);
+  }
+  @keyframes bd-ping {
+    0% { transform: scale(0.4); opacity: 0.9; }
+    80%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  /* ---------- Guides: skyline, neon $ and drifting cash ---------- */
+  .bd__city {
+    inset: auto 0 calc(100% - var(--horizon)) 0;
+    width: 100%;
+    height: 34%;
+    transform: translateY(calc(var(--p) * 4%));
+  }
+  .bd--guides .bd__neon {
+    inset: auto;
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 1;
+    color: #fdf2d8;
+  }
+  .bd--guides .bd__neon--a {
+    left: 2%;
+    top: 44%;
+    font-size: 16vmin;
+    text-shadow: 0 0 8px #ff3d78, 0 0 24px #ff3d78, 0 0 60px #d10a4e;
+    transform: rotate(-8deg);
+    animation: bd-flicker 5s infinite;
+  }
+  .bd--guides .bd__neon--b {
+    right: 6%;
+    top: 14%;
+    font-size: 11vmin;
+    text-shadow: 0 0 8px #3dd2cc, 0 0 24px #3dd2cc, 0 0 60px #1d8f8b;
+    transform: rotate(10deg);
+    animation: bd-flicker 6.5s infinite 1s;
+  }
+  @keyframes bd-flicker {
+    0%, 92%, 96%, 100% { opacity: 0.85; }
+    94% { opacity: 0.3; }
+  }
+  .bd--guides .bd__cash {
+    inset: auto;
+    width: 9vmin;
+    height: 4.2vmin;
+    border-radius: 3px;
+    background:
+      radial-gradient(circle at 50% 50%, #0f5a3a 0 22%, transparent 23%),
+      linear-gradient(90deg, #2fa36b, #48c486 50%, #2fa36b);
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35), 0 6px 14px -6px rgb(0 0 0 / 0.7);
+    opacity: 0.55;
+    /* Bills drift down and turn as you scroll. */
+    transform: translateY(calc(var(--p) * (30vh + var(--i) * 4vh))) rotate(calc(var(--r) + var(--p) * 120deg));
+  }
+
+  /* ---------- News: newsprint dots and police lights ---------- */
+  .bd--news .bd__dots {
+    background-image: radial-gradient(rgb(253 242 216 / 0.16) 1.2px, transparent 1.6px);
+    background-size: 10px 10px;
+    -webkit-mask: radial-gradient(80% 60% at 0% 0%, #000, transparent 70%), radial-gradient(80% 60% at 100% 100%, #000, transparent 70%);
+    mask: radial-gradient(80% 60% at 0% 0%, #000, transparent 70%), radial-gradient(80% 60% at 100% 100%, #000, transparent 70%);
+  }
+  .bd--news .bd__lights {
+    top: calc(var(--horizon) - 30%);
+    height: 60%;
+    background:
+      radial-gradient(30% 50% at 20% 50%, rgb(209 10 78 / 0.55), transparent 70%),
+      radial-gradient(30% 50% at 80% 50%, rgb(60 110 255 / 0.5), transparent 70%);
+    animation: bd-police 1.6s steps(2, jump-none) infinite;
+    opacity: calc(0.5 + var(--p) * 0.5);
+  }
+  @keyframes bd-police {
+    50% { filter: hue-rotate(160deg); }
+  }
+
+  /* ---------- Channels: ON AIR billboard and scanlines ---------- */
+  /* Sun on the left so the billboard can stand on the right, clear of the page headings. */
+  .bd--channels .bd__sun {
+    left: 4%;
+  }
+  .bd--channels .bd__billboard {
+    inset: auto;
+    right: 4%;
+    top: calc(var(--horizon) - 30vmin);
+    width: 30vmin;
+    height: 30vmin;
+    transform: translateY(calc(var(--p) * 6vmin));
+  }
+  .bd--channels .bd__screen {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 17vmin;
+    display: grid;
+    place-items: center;
+    border: 1vmin solid #0a031b;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #2a0b4a, #d10a4e);
+    box-shadow: 0 0 40px 6px rgb(255 61 120 / 0.45);
+  }
+  .bd--channels .bd__screen span {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 5vmin;
+    letter-spacing: 0.1em;
+    color: #fdf2d8;
+    text-shadow: 0 0 10px #ff3d78, 0 0 30px #ff3d78;
+    animation: bd-flicker 4s infinite;
+  }
+  .bd--channels .bd__pole {
+    position: absolute;
+    left: calc(50% - 1vmin);
+    top: 17vmin;
+    width: 2vmin;
+    bottom: 0;
+    background: #0a031b;
+  }
+  .bd--channels .bd__scan {
+    background: repeating-linear-gradient(180deg, rgb(253 242 216 / 0.035) 0 1px, transparent 1px 4px);
+    transform: translateY(calc(var(--p) * 40px));
+  }
+
+  /* ---------- Road: highway with light trails ---------- */
+  .bd--road .bd__road {
+    top: var(--horizon);
+    width: 100%;
+    height: calc(100% - var(--horizon));
+  }
+  .bd--road .bd__lane {
+    stroke: #fab83c;
+    stroke-width: 6;
+    stroke-dasharray: 40 40;
+    stroke-dashoffset: calc(var(--p) * -800px);
+    stroke-opacity: 0.7;
+  }
+  .bd--road .bd__trail {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .bd--road .bd__trail--r {
+    stroke: #ff3d78;
+    filter: drop-shadow(0 0 6px #ff3d78);
+  }
+  .bd--road .bd__trail--w {
+    stroke: #fdf2d8;
+    stroke-opacity: 0.8;
+    filter: drop-shadow(0 0 6px #fab83c);
+  }
+
+  /* ---------- Calm (info pages): sunset only, sun lower ---------- */
+  .bd--calm .bd__sun {
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd *,
+    .bd *::after {
+      animation: none !important;
+    }
+  }
+</style>

@@ -2,11 +2,12 @@
 import { Font } from 'astro:assets';
 import '~/styles/global.css';
 import { SITE } from '~/config/site';
-import { CHROME, PAGE_STYLE, type PageKind } from '~/config/theme';
+import { CHROME, PAGE_STYLE, sceneFor, type PageKind } from '~/config/theme';
 import { absolute, organization, website } from '~/lib/seo';
 import Masthead from '~/components/Masthead.astro';
 import Ticker from '~/components/Ticker.astro';
 import Footer from '~/components/Footer.astro';
+import Backdrop from '~/components/Backdrop.astro';
 
 interface Props {
   title: string;
@@ -89,6 +90,7 @@ if (pageStyle === 'b') preloads['--font-barlow-condensed'] = [{ weight: '700' }]
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <Backdrop scene={sceneFor(Astro.url.pathname)} reading={kind === 'article'} />
     <div class="chrome" data-direction={CHROME}>
       <Masthead variant={masthead} />
       <Ticker />

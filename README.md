@@ -68,6 +68,7 @@ Everything lives in **`src/config/site.ts`**: channel names, links and IDs, the 
 ### Change the look
 - **Which style each type of page uses** (Broadsheet or Night Desk): `src/config/theme.ts`.
 - **Colours:** the top of `src/styles/global.css`.
+- **Backgrounds (Vice Sunset):** every page has a sunset scene behind it that turns to night as you scroll. Which tab gets which scene (home, map, guides, news, channels, road, calm) is set in `SCENES` in `src/config/theme.ts`; the artwork is in `src/components/Backdrop.astro`.
 - **Brand images** (logo cut-out, icons, share image, placeholder art): run `npm run brand`. It rebuilds them from the channel art in `brand/`.
 
 ---

@@ -24,3 +24,26 @@ export const PAGE_STYLE = {
 } as const satisfies Record<string, Style>;
 
 export type PageKind = keyof typeof PAGE_STYLE;
+
+/**
+ * Background scene per tab (the Vice Sunset look, drawn in src/components/Backdrop.astro).
+ * Every scene turns from sunset to night as you scroll. First matching path wins.
+ *   home     palms, striped sun, ocean
+ *   map      glowing chart grid, pins and routes over the sea
+ *   guides   skyline with neon $ signs and drifting cash
+ *   news     newsprint dots and police lights at the horizon
+ *   channels an ON AIR billboard with TV scanlines
+ *   road     a highway with light trails (vehicles, weapons, tier lists)
+ *   calm     just the sky, sun and sea (about, privacy and other info pages)
+ */
+export type Scene = 'home' | 'map' | 'guides' | 'news' | 'channels' | 'road' | 'calm';
+export const SCENES: [RegExp, Scene][] = [
+  [/^\/$/, 'home'],
+  [/^\/map\//, 'map'],
+  [/^\/guides\//, 'guides'],
+  [/^\/news\//, 'news'],
+  [/^\/channels\//, 'channels'],
+  [/^\/(vehicles|weapons|tier-lists)\//, 'road'],
+  [/^\/(characters|missions|checklist)\//, 'home'],
+];
+export const sceneFor = (path: string): Scene => SCENES.find(([re]) => re.test(path.endsWith('/') ? path : `${path}/`))?.[1] ?? 'calm';

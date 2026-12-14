@@ -36,7 +36,7 @@ const moreActive = nav.more.some((m) => isActive(m.href));
   <div class="wrap mh-bar__inner">
     <a class="mh-bar__mark" href="/" aria-label="Leonida Front Page, home">
       <img src="/brand/avatar-96.webp" alt="" width="34" height="34" />
-      <span class="mh-bar__name">Leonida Front Page</span>
+      <span class="mh-bar__name">Leonida Frontpage</span>
     </a>
     <nav class="mh-nav" aria-label="Main">
       <ul>
@@ -569,6 +569,20 @@ const moreActive = nav.more.some((m) => isActive(m.href));
     }
     .mh-bar__inner {
       min-height: 58px;
+    }
+  }
+  /* Small phones: keep the full "LEONIDA FRONTPAGE" beside the search and menu buttons. */
+  @media (max-width: 440px) {
+    .mh-bar__name {
+      font-size: 0.94rem;
+    }
+    .mh-bar__mark {
+      gap: 0.5rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .mh-bar__name {
+      font-size: 0.84rem;
     }
   }
   @media (max-width: 860px) {

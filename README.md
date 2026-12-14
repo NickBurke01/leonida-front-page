@@ -60,6 +60,7 @@ The map is its own app; the site links to it. Its address lives in **`src/config
 - **The map moved** (for example to `https://map.leonidafrontpage.com`): change `MAP.url`.
 - **The map is hosted properly** (not off a home PC): set `status: 'live'` to remove the "may be offline" note on `/map/`.
 - **It's not new anymore:** set `isNew: false` to remove the "New" badge on the tab and the home-page strip.
+- **Use a real screenshot of the map** on the clickable map picture: save it as `public/images/map-preview.webp` (about 1600×900) and set `image: '/images/map-preview.webp'`. Until then the site shows an illustrated preview.
 
 ### Change channel info, contact email or social links
 Everything lives in **`src/config/site.ts`**: channel names, links and IDs, the tagline, the contact email (leave empty to hide it), and TikTok/X links (each icon appears once you fill in its link). Nothing channel-related is written anywhere else.

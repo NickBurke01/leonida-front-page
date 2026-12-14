@@ -4,10 +4,14 @@
  * Turn it off with MAP.isNew = false in src/config/site.ts.
  */
 import Icon from '../Icon.astro';
+import MapArt from '../MapArt.astro';
 import { MAP } from '~/config/site';
 ---
 <a class="nf" href="/map/">
-  <span class="nf__tag">New feature</span>
+  <span class="nf__thumb" aria-hidden="true">
+    {MAP.image ? <img src={MAP.image} alt="" width="160" height="90" loading="eager" /> : <MapArt id="nf" mini />}
+    <span class="nf__tag">New</span>
+  </span>
   <span class="nf__text">
     <strong>{MAP.name} is here.</strong>
     <span class="nf__sub">Every location, Easter egg and tip in GTA 6 on one interactive map.</span>
@@ -24,7 +28,7 @@ import { MAP } from '~/config/site';
     align-items: center;
     gap: var(--space-m);
     margin-bottom: var(--space-l);
-    padding: 0.85rem var(--space-m);
+    padding: 0.7rem var(--space-m) 0.7rem 0.7rem;
     border: 1px solid rgb(250 184 60 / 0.45);
     border-radius: var(--radius-m);
     background:
@@ -39,6 +43,34 @@ import { MAP } from '~/config/site';
   .nf:hover {
     border-color: var(--amber);
     transform: translateY(-1px);
+  }
+  .nf__thumb {
+    position: relative;
+    flex: none;
+    width: 168px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    border: 1px solid rgb(250 184 60 / 0.5);
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.8);
+  }
+  .nf__thumb :global(.map-art),
+  .nf__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+  .nf:hover .nf__thumb :global(.map-art),
+  .nf:hover .nf__thumb img {
+    transform: scale(1.08);
+  }
+  .nf__thumb .nf__tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 0.62rem;
+    padding: 0.2em 0.5em;
   }
   .nf__tag {
     flex: none;
@@ -91,6 +123,11 @@ import { MAP } from '~/config/site';
     .nf {
       flex-wrap: wrap;
       gap: var(--space-xs);
+      padding: var(--space-xs);
+    }
+    .nf__thumb {
+      width: 100%;
+      aspect-ratio: 16 / 7;
     }
     .nf__text {
       flex-basis: 100%;

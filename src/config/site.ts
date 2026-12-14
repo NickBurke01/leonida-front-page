@@ -91,6 +91,11 @@ export const MAP = {
   status: 'preview' as 'preview' | 'live',
   /** Shows the "New" badge on the Map tab and the callout on the home page. Set to false to retire them. */
   isNew: true,
+  /**
+   * Picture on the clickable map card. Empty = the illustrated preview. To show a real screenshot,
+   * put it in public/images/ (WebP, about 1600x900) and set e.g. '/images/map-preview.webp'.
+   */
+  image: '' as string,
 } as const;
 
 /** Opens YouTube's own "Subscribe?" confirmation for the channel. */

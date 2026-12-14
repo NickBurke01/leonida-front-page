@@ -1,0 +1,169 @@
+---
+/**
+ * Original illustrated preview of the Leonida map (not Rockstar art): a stylised coastline,
+ * roads and glowing pins in the brand colours. Used by the Map page and the home-page strip.
+ * Swap it for a real screenshot by setting MAP.image in src/config/site.ts.
+ */
+interface Props {
+  /** Unique prefix for the SVG ids, in case two previews share a page. */
+  id?: string;
+  /** Small version: no labels, no pulsing rings. */
+  mini?: boolean;
+}
+const { id = 'lmap', mini = false } = Astro.props;
+const pins = [
+  { x: 380, y: 92, c: 'teal' },
+  { x: 610, y: 150, c: 'amber' },
+  { x: 830, y: 128, c: 'crimson' },
+  { x: 1190, y: 104, c: 'teal' },
+  { x: 1450, y: 82, c: 'amber' },
+  { x: 790, y: 300, c: 'teal' },
+  { x: 905, y: 238, c: 'amber' },
+  { x: 985, y: 330, c: 'crimson' },
+  { x: 1012, y: 432, c: 'crimson' },
+  { x: 862, y: 470, c: 'amber' },
+  { x: 950, y: 540, c: 'teal' },
+  { x: 790, y: 650, c: 'amber' },
+  { x: 640, y: 658, c: 'crimson' },
+  { x: 1462, y: 434, c: 'teal' },
+] as const;
+const colour = { teal: '#3dd2cc', amber: '#fab83c', crimson: '#ff3d78' } as const;
+const g = (s: string) => `${id}-${s}`;
+---
+<svg
+  class:list={['map-art', { 'map-art--mini': mini }]}
+  viewBox="0 0 1600 700"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id={g('sea')} cx="55%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#0f3354" />
+      <stop offset="0.6" stop-color="#0a1f3a" />
+      <stop offset="1" stop-color="#060f22" />
+    </radialGradient>
+    <linearGradient id={g('land')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a2a7a" />
+      <stop offset="1" stop-color="#3b1a5e" />
+    </linearGradient>
+    <linearGradient id={g('sun')} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a2065" stop-opacity="0.3" />
+      <stop offset="0.6" stop-color="#e7594f" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#fab83c" stop-opacity="0" />
+    </linearGradient>
+    <pattern id={g('grid')} width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#fdf2d8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <pattern id={g('marsh')} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 7h8" stroke="#3dd2cc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+    </pattern>
+    <filter id={g('glow')} x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sea and chart grid -->
+  <rect width="1600" height="700" fill={`url(#${g('sea')})`} />
+  <rect width="1600" height="700" fill={`url(#${g('grid')})`} />
+
+  <!-- Shallow water along the coast (same shapes, wide soft stroke under the land) -->
+  <g fill="none" stroke="#3dd2cc" stroke-opacity="0.16" stroke-width="26" stroke-linejoin="round">
+    <use href={`#${g('coast')}`} />
+  </g>
+
+  <!-- Land: mainland across the top, the peninsula, a few islands -->
+  <g fill={`url(#${g('land')})`} stroke="#fdf2d8" stroke-opacity="0.55" stroke-width="2.5" stroke-linejoin="round">
+    <path id={g('coast')} d="M0 0H1600V118C1530 132 1450 104 1360 136C1270 168 1190 146 1128 174C1084 194 1062 236 1066 286C1072 346 1056 404 1030 454C1004 504 984 548 948 582C928 600 902 602 888 586C868 562 858 522 834 492C800 452 790 422 770 396C744 366 734 330 720 300C704 268 690 238 660 214C620 184 560 190 500 168C430 146 360 164 280 150C200 136 120 162 0 142Z" />
+    <path d="M1440 420c16-10 40-8 48 4 8 12-2 26-20 30-20 4-40-2-42-14-2-8 4-16 14-20Z" />
+    <ellipse cx="866" cy="624" rx="30" ry="12" />
+    <ellipse cx="808" cy="646" rx="34" ry="11" />
+    <ellipse cx="740" cy="658" rx="30" ry="10" />
+    <ellipse cx="672" cy="662" rx="26" ry="9" />
+    <ellipse cx="604" cy="660" rx="22" ry="8" />
+  </g>
+
+  <!-- Wetlands, a lake and the city on the east coast -->
+  <ellipse cx="900" cy="478" rx="78" ry="58" fill={`url(#${g('marsh')})`} />
+  <ellipse cx="905" cy="300" rx="44" ry="30" fill="#0a1f3a" stroke="#3dd2cc" stroke-opacity="0.35" stroke-width="2" />
+  <g fill="#fdf2d8" fill-opacity="0.22">
+    <rect x="996" y="470" width="16" height="16" rx="2" />
+    <rect x="1016" y="462" width="12" height="24" rx="2" />
+    <rect x="990" y="492" width="22" height="12" rx="2" />
+    <rect x="1018" y="490" width="10" height="16" rx="2" />
+    <rect x="1002" y="510" width="14" height="10" rx="2" />
+    <rect x="1084" y="140" width="14" height="14" rx="2" />
+    <rect x="1102" y="134" width="10" height="20" rx="2" />
+    <rect x="540" y="120" width="14" height="12" rx="2" />
+    <rect x="558" y="114" width="10" height="18" rx="2" />
+  </g>
+
+  <!-- Roads -->
+  <g fill="none" stroke="#fab83c" stroke-opacity="0.45" stroke-linecap="round">
+    <path d="M120 110C360 130 600 100 860 112S1300 94 1560 74" stroke-width="4" />
+    <path d="M700 118C800 170 880 210 940 270S1010 400 1000 470S960 560 920 590" stroke-width="4" />
+    <path d="M760 390C820 404 880 396 1040 372" stroke-width="2.5" />
+    <path d="M560 120C600 160 650 190 700 210" stroke-width="2.5" />
+    <path d="M1120 100C1150 140 1170 160 1180 176" stroke-width="2.5" />
+    <path d="M888 590C840 632 760 652 600 660" stroke-width="2.5" stroke-dasharray="10 10" />
+  </g>
+
+  <!-- Sunset glow over the top left -->
+  <rect width="1600" height="700" fill={`url(#${g('sun')})`} />
+
+  <!-- Pins -->
+  <g class="map-art__pins">
+    {pins.map((p, i) => (
+      <g class="map-art__pin" style={`--d:${(i % 5) * 0.45}s`}>
+        {!mini && <circle class="map-art__ring" cx={p.x} cy={p.y} r="12" fill="none" stroke={colour[p.c]} stroke-width="3" />}
+        <circle cx={p.x} cy={p.y} r={mini ? 14 : 10} fill={colour[p.c]} filter={`url(#${g('glow')})`} />
+        <circle cx={p.x} cy={p.y} r={mini ? 5 : 4} fill="#0a031b" />
+      </g>
+    ))}
+  </g>
+
+  {!mini && (
+    <g class="map-art__labels" font-family="Inter, system-ui, sans-serif" font-weight="700">
+      <!-- Callout on one pin -->
+      <path d="M1012 432L1046 402" stroke="#ff3d78" stroke-width="2" />
+      <rect x="1046" y="362" width="226" height="64" rx="10" fill="#0a031b" fill-opacity="0.85" stroke="#ff3d78" stroke-opacity="0.8" />
+      <text x="1066" y="388" fill="#ff3d78" font-size="15" letter-spacing="2">EASTER EGG</text>
+      <text x="1066" y="412" fill="#fdf2d8" font-size="17">Pinned to the exact spot</text>
+
+      <!-- Key -->
+      <g transform="translate(1290 210)">
+        <rect width="270" height="108" rx="12" fill="#0a031b" fill-opacity="0.78" stroke="#fdf2d8" stroke-opacity="0.2" />
+        <circle cx="26" cy="30" r="8" fill="#3dd2cc" /><text x="44" y="36" fill="#fdf2d8" font-size="16">Locations</text>
+        <circle cx="26" cy="56" r="8" fill="#ff3d78" /><text x="44" y="62" fill="#fdf2d8" font-size="16">Easter eggs</text>
+        <circle cx="26" cy="82" r="8" fill="#fab83c" /><text x="44" y="88" fill="#fdf2d8" font-size="16">Tips &amp; items</text>
+      </g>
+
+    </g>
+  )}
+</svg>
+
+<style>
+  .map-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .map-art__ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-art-ping 2.6s var(--ease) infinite;
+    animation-delay: var(--d);
+    opacity: 0;
+  }
+  @keyframes map-art-ping {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    80%, 100% { transform: scale(3.2); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-art__ring {
+      animation: none;
+    }
+  }
+</style>

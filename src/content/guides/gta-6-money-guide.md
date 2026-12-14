@@ -5,7 +5,7 @@ category: money
 date: 2026-11-26
 updated: 2026-11-29
 image: /images/guides/gta-6-money-guide.webp
-imageAlt: "BEST Money Making Methods in GTA 6 (Every One Ranked): the Leonida Frontpage video"
+imageAlt: "BEST Money Making Methods in GTA 6 (Every One Ranked): the LEONIDA FRONTPAGE video"
 youtubeId: qanycZ92ktg
 placeholder: false
 featured: true

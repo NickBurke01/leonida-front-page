@@ -4,7 +4,7 @@ description: "Placeholder for a theory breakdown: what's confirmed, what's repor
 category: theory
 date: 2026-11-24
 image: /images/placeholders/news-theory.webp
-imageAlt: "Leonida Frontpage theory desk placeholder artwork"
+imageAlt: "LEONIDA FRONTPAGE theory desk placeholder artwork"
 placeholder: true
 ---
 

@@ -63,16 +63,31 @@ async function exists(url: string): Promise<boolean> {
   }
 }
 
+/**
+ * A per-build tag on thumbnail addresses, so every rebuild downloads YouTube's CURRENT thumbnail
+ * instead of reusing an older saved copy (YouTube keeps the same address when a thumbnail is changed).
+ */
+const BUILD_TAG = Date.now().toString(36);
+const fresh = (url: string) => `${url}?v=${BUILD_TAG}`;
+/** The first address that loads: the fresh one, then the plain one. */
+async function firstThatLoads(url: string): Promise<string | undefined> {
+  if (await exists(fresh(url))) return fresh(url);
+  if (await exists(url)) return url;
+  return undefined;
+}
+
 async function withThumbs(base: Omit<Video, 'thumb' | 'thumbWidth' | 'thumbHeight' | 'thumbVertical'> & { views?: number; likes?: number }): Promise<Video> {
-  const hq720 = IMG(base.id, 'hq720.jpg');
-  const vertical = IMG(base.id, 'oardefault.jpg');
-  const [has720, hasVertical] = await Promise.all([exists(hq720), base.isShort ? exists(vertical) : Promise.resolve(false)]);
+  const [hq720, vertical] = await Promise.all([
+    firstThatLoads(IMG(base.id, 'hq720.jpg')),
+    base.isShort ? firstThatLoads(IMG(base.id, 'oardefault.jpg')) : Promise.resolve(undefined),
+  ]);
+  const hq = hq720 ? undefined : await firstThatLoads(IMG(base.id, 'hqdefault.jpg'));
   return {
     ...base,
-    thumb: has720 ? hq720 : IMG(base.id, 'hqdefault.jpg'),
-    thumbWidth: has720 ? 1280 : 480,
-    thumbHeight: has720 ? 720 : 360,
-    thumbVertical: hasVertical ? vertical : undefined,
+    thumb: hq720 ?? hq ?? IMG(base.id, 'hqdefault.jpg'),
+    thumbWidth: hq720 ? 1280 : 480,
+    thumbHeight: hq720 ? 720 : 360,
+    thumbVertical: vertical,
   };
 }
 

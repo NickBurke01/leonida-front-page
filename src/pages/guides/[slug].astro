@@ -36,7 +36,7 @@ const all = await getGuides();
   const list = all.filter((g) => g.data.category === props.key);
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }, { name: cat.label, href: `/guides/${props.key}/` }];
   return (
-    <BaseLayout kind="hub" title={cat.title} description={`${cat.intro} Leonida Frontpage GTA 6 guides, each paired with a video.`.slice(0, 165)} jsonLd={[breadcrumbs(crumbs)]} noindex={list.every((g) => g.data.placeholder)}>
+    <BaseLayout kind="hub" title={cat.title} description={`${cat.intro} LEONIDA FRONTPAGE GTA 6 guides, each paired with a video.`.slice(0, 165)} jsonLd={[breadcrumbs(crumbs)]} noindex={list.every((g) => g.data.placeholder)}>
       <section class="page-head">
         <div class="wrap">
           <Breadcrumbs items={crumbs} />

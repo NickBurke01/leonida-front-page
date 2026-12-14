@@ -25,7 +25,7 @@ export interface Story {
 const clean = (t: string) => t.replace(/\s*#\w+/g, '').replace(/\s{2,}/g, ' ').trim();
 
 const fromVideo = (v: Video): Story => ({
-  kind: 'video', title: v.title, href: v.url, external: true, date: v.published, label: 'Leonida Frontpage', views: v.views,
+  kind: 'video', title: v.title, href: v.url, external: true, date: v.published, label: 'LEONIDA FRONTPAGE', views: v.views,
   videoId: v.id, thumb: v.thumb, thumbWidth: v.thumbWidth, thumbHeight: v.thumbHeight,
 });
 const fromShort = (s: TopShort): Story => ({

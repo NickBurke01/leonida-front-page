@@ -16,7 +16,7 @@ interface Props {
 }
 const { videoId, title, eager = false, compact = false, badge } = Astro.props;
 const { long } = await getChannels();
-const video = videoId ? await videoById(videoId, title ?? 'Leonida Frontpage video') : long.longVideos[0];
+const video = videoId ? await videoById(videoId, title ?? 'LEONIDA FRONTPAGE video') : long.longVideos[0];
 const src = video ? (videoId || !long.playlist ? embedUrl(video.id) : embedWithPlaylist(video.id, long.playlist)) : '';
 ---
 {video ? (

@@ -4,7 +4,7 @@ description: "Hidden locations, easter eggs and details most GTA 6 players drive
 category: secrets
 date: 2026-11-26
 image: /images/placeholders/guide-secrets.webp
-imageAlt: "Leonida Frontpage secrets guide placeholder artwork"
+imageAlt: "LEONIDA FRONTPAGE secrets guide placeholder artwork"
 placeholder: true
 featured: true
 ---

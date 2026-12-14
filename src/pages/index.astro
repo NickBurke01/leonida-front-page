@@ -9,6 +9,8 @@ import SectionTiles from '~/components/SectionTiles.astro';
 import GuideCard from '~/components/GuideCard.astro';
 import EmailSignup from '~/components/EmailSignup.astro';
 import SubscribeBand from '~/components/SubscribeBand.astro';
+import NewFeature from '~/components/home/NewFeature.astro';
+import { MAP } from '~/config/site';
 import { getFrontPage } from '~/lib/home';
 import { getHomeGuides } from '~/lib/content';
 
@@ -24,6 +26,7 @@ const guides = await getHomeGuides(4);
   <!-- A1: the front page -->
   <section class="front" id="front" aria-label="Front page">
     <div class="front__glow" aria-hidden="true"></div>
+    {MAP.isNew && <div class="wrap"><NewFeature /></div>}
     <div class="wrap front__grid">
       {lead && <LeadStory story={lead} />}
       {secondary.length > 0 && <SecondaryStories stories={secondary} />}

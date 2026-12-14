@@ -1,0 +1,108 @@
+---
+/**
+ * Slim "New feature" strip at the top of the home page, pointing people to the Map tab.
+ * Turn it off with MAP.isNew = false in src/config/site.ts.
+ */
+import Icon from '../Icon.astro';
+import { MAP } from '~/config/site';
+---
+<a class="nf" href="/map/">
+  <span class="nf__tag">New feature</span>
+  <span class="nf__text">
+    <strong>{MAP.name} is here.</strong>
+    <span class="nf__sub">Every location, Easter egg and tip in GTA 6 on one interactive map.</span>
+  </span>
+  <span class="nf__go">
+    Explore the map
+    <span class="nf__arrow"><Icon name="arrow" size={22} /></span>
+  </span>
+</a>
+
+<style>
+  .nf {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    margin-bottom: var(--space-l);
+    padding: 0.85rem var(--space-m);
+    border: 1px solid rgb(250 184 60 / 0.45);
+    border-radius: var(--radius-m);
+    background:
+      linear-gradient(90deg, rgb(250 184 60 / 0.14), rgb(209 10 78 / 0.1) 60%, transparent),
+      var(--surface);
+    color: var(--cream);
+    text-decoration: none;
+    transition:
+      border-color 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+  .nf:hover {
+    border-color: var(--amber);
+    transform: translateY(-1px);
+  }
+  .nf__tag {
+    flex: none;
+    padding: 0.3em 0.65em;
+    border-radius: var(--radius-s);
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .nf__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.5em;
+    font-family: var(--font-ui);
+    line-height: 1.4;
+  }
+  .nf__text strong {
+    font-weight: 700;
+  }
+  .nf__sub {
+    color: var(--text-dim);
+  }
+  .nf__go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .nf__arrow {
+    display: inline-flex;
+    animation: nf-nudge 1.4s var(--ease) infinite;
+  }
+  @keyframes nf-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
+  @media (max-width: 720px) {
+    .nf {
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nf__text {
+      flex-basis: 100%;
+      order: 2;
+    }
+    .nf__go {
+      order: 3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nf__arrow {
+      animation: none;
+    }
+  }
+</style>

@@ -1,8 +1,11 @@
 import { databaseAvailability } from './database';
+import { MAP } from '~/config/site';
 
 export interface NavItem {
   href: string;
   label: string;
+  /** Shows a small "New" badge on the tab. */
+  isNew?: boolean;
 }
 
 /** Main navigation. Database sections only appear once they have entries. */
@@ -10,6 +13,7 @@ export async function getNav() {
   const a = await databaseAvailability();
   const primary: NavItem[] = [
     { href: '/', label: 'Home' },
+    { href: '/map/', label: 'Map', isNew: MAP.isNew },
     ...(a.vehicles ? [{ href: '/vehicles/', label: 'Vehicles' }] : []),
     ...(a.weapons ? [{ href: '/weapons/', label: 'Weapons' }] : []),
     { href: '/guides/', label: 'Guides' },

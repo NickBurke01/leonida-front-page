@@ -78,6 +78,21 @@ export const TOP_SHORTS = {
   memory: 40,
 } as const;
 
+/**
+ * The interactive Leonida map (its own app, hosted outside this site).
+ * `url` is the ONE place the map's address lives: the Map tab, the /map/ page and the home-page
+ * callout all read it. When the map moves (e.g. to https://map.leonidafrontpage.com), change it here.
+ * Note: a trycloudflare.com "quick tunnel" address changes every time the tunnel restarts.
+ */
+export const MAP = {
+  name: 'The Leonida Map',
+  url: 'https://focusing-bicycle-trio-soup.trycloudflare.com/',
+  /** 'preview' shows the "early preview, may be offline" note on the /map/ page. Set to 'live' once it's hosted properly. */
+  status: 'preview' as 'preview' | 'live',
+  /** Shows the "New" badge on the Map tab and the callout on the home page. Set to false to retire them. */
+  isNew: true,
+} as const;
+
 /** Opens YouTube's own "Subscribe?" confirmation for the channel. */
 export const subscribeUrl = (c: Channel) => `${c.url}?sub_confirmation=1`;
 

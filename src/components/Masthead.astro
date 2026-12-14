@@ -42,7 +42,9 @@ const moreActive = nav.more.some((m) => isActive(m.href));
       <ul>
         {nav.primary.map((item) => (
           <li>
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}{item.isNew && <span class="mh-new">New</span>}
+            </a>
           </li>
         ))}
         <li class="mh-more">
@@ -83,7 +85,7 @@ const moreActive = nav.more.some((m) => isActive(m.href));
     <nav aria-label="Mobile">
       <ul>
         {nav.all.map((item) => (
-          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}{item.isNew && <span class="mh-new">New</span>}</a></li>
         ))}
       </ul>
     </nav>
@@ -321,6 +323,36 @@ const moreActive = nav.more.some((m) => isActive(m.href));
   }
   .mh-nav a[aria-current='page'] {
     color: var(--cream);
+  }
+  /* "New" badge on a tab (e.g. the Map). */
+  .mh-new {
+    display: inline-block;
+    margin-left: 0.4em;
+    padding: 0.15em 0.45em;
+    border-radius: var(--radius-s);
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    vertical-align: 0.35em;
+    animation: mh-new-pulse 2.4s var(--ease) infinite;
+  }
+  .mm nav .mh-new {
+    font-size: 0.7rem;
+    vertical-align: 0.6em;
+  }
+  @keyframes mh-new-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(250 184 60 / 0.55); }
+    60% { box-shadow: 0 0 0 6px rgb(250 184 60 / 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-new {
+      animation: none;
+    }
   }
   /* The search bar stretches to fill all the space between the tabs and the subscribe buttons. */
   .mh-bar__subs {

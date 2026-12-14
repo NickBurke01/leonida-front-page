@@ -4,7 +4,7 @@ description: "The best cars in GTA 6, sorted by what they're actually good for: 
 category: vehicles
 date: 2026-11-26
 image: /images/placeholders/guide-vehicles.webp
-imageAlt: "Leonida Front Page vehicles guide placeholder artwork"
+imageAlt: "Leonida Frontpage vehicles guide placeholder artwork"
 placeholder: true
 ---
 

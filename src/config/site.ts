@@ -4,13 +4,13 @@
  */
 
 export const SITE = {
-  name: 'Leonida Front Page',
+  name: 'Leonida Frontpage',
   /** Live address. Must stay one word, in brand order: leonida → front → page. */
   url: 'https://leonidafrontpage.com',
   tagline: 'Shorts give you the headline. We give you the complete picture.',
   shortDescription: 'GTA 6 guides, secrets and news from the front page of Leonida.',
   description:
-    'Leonida Front Page is the complete picture on GTA 6: money guides, hidden secrets, map and vehicle guides, plus the news that matters. Long-form breakdowns and daily Shorts.',
+    'Leonida Frontpage is the complete picture on GTA 6: money guides, hidden secrets, map and vehicle guides, plus the news that matters. Long-form breakdowns and daily Shorts.',
   locale: 'en_US',
   edition: 'Leonida Edition',
   /** Contact shown in the footer. Use a channel/business address, never a personal one. Leave empty to hide. */
@@ -21,7 +21,7 @@ export const SITE = {
     x: '',
   },
   disclaimer:
-    'Leonida Front Page is a fan-made channel and is not affiliated with Rockstar Games or Take-Two Interactive.',
+    'Leonida Frontpage is a fan-made channel and is not affiliated with Rockstar Games or Take-Two Interactive.',
 } as const;
 
 export interface Channel {
@@ -42,7 +42,7 @@ const uploads = (channelId: string, prefix: 'UU' | 'UULF' | 'UUSH') => prefix + 
 
 export const LONG: Channel = {
   key: 'long',
-  name: 'Leonida Front Page',
+  name: 'Leonida Frontpage',
   handle: '@Leonida-FP',
   url: 'https://www.youtube.com/@Leonida-FP',
   channelId: 'UCYQrsIQpKIGQuLw9PMO68nw',

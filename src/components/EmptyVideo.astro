@@ -15,7 +15,7 @@ const { kind, compact = false, class: cls } = Astro.props;
     <div class="ev__art" aria-hidden="true"></div>
     <div class="ev__body">
       <span class="ev__stamp">Extra!</span>
-      <p class="ev__kicker">Leonida Front Page</p>
+      <p class="ev__kicker">Leonida Frontpage</p>
       <p class="ev__title">First edition drops soon</p>
       {!compact && <p class="ev__copy">{SITE.tagline}</p>}
       <SubscribeButton channel={LONG} variant={compact ? 'compact' : 'primary'} label="Subscribe so you catch it first" />

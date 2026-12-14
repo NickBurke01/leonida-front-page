@@ -1,6 +1,6 @@
 /**
- * The newest video IDs the site was built with. The hourly GitHub check compares these with
- * YouTube and only asks Netlify to rebuild when something new has been uploaded.
+ * The newest video IDs the site was built with. The GitHub check (every 48 hours) compares these with
+ * YouTube and asks Netlify to rebuild when something new is up, or when the site is a few days old.
  */
 import type { APIRoute } from 'astro';
 import { getChannels } from '~/lib/youtube';

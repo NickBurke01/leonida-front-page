@@ -4,7 +4,7 @@ description: "A region-by-region guide to the GTA 6 map: what is where, how to g
 category: map
 date: 2026-11-26
 image: /images/placeholders/guide-map.webp
-imageAlt: "Leonida Front Page map guide placeholder artwork"
+imageAlt: "Leonida Frontpage map guide placeholder artwork"
 placeholder: true
 ---
 

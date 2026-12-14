@@ -2,7 +2,7 @@
  * What goes on the front page. Everything is real content from the channels and the site:
  * the lead is the newest long-form video once there is one, otherwise the most-watched Short.
  */
-import { getChannels, getTopShorts, type TopShort, type Video } from './youtube';
+import { getChannels, getTopShorts, videoById, type TopShort, type Video } from './youtube';
 import { getGuides, getNews } from './content';
 import { GUIDE_CATEGORIES, NEWS_CATEGORIES } from '~/config/site';
 
@@ -25,7 +25,7 @@ export interface Story {
 const clean = (t: string) => t.replace(/\s*#\w+/g, '').replace(/\s{2,}/g, ' ').trim();
 
 const fromVideo = (v: Video): Story => ({
-  kind: 'video', title: v.title, href: v.url, external: true, date: v.published, label: 'Leonida Front Page', views: v.views,
+  kind: 'video', title: v.title, href: v.url, external: true, date: v.published, label: 'Leonida Frontpage', views: v.views,
   videoId: v.id, thumb: v.thumb, thumbWidth: v.thumbWidth, thumbHeight: v.thumbHeight,
 });
 const fromShort = (s: TopShort): Story => ({
@@ -37,16 +37,27 @@ export async function getFrontPage() {
   const [{ long }, top, guides, news] = await Promise.all([getChannels(), getTopShorts(), getGuides(), getNews()]);
   const videos = long.longVideos.map(fromVideo);
   const shorts = top.shown.map(fromShort);
-  const guideStories: Story[] = guides.map((g) => ({
-    kind: 'guide', title: g.data.title, href: `/guides/${g.id}/`, external: false, date: g.data.updated ?? g.data.date,
-    label: `Guide · ${GUIDE_CATEGORIES[g.data.category].label}`, thumb: g.data.image ?? `/images/placeholders/guide-${g.data.category}.webp`,
-    thumbWidth: 1600, thumbHeight: 900, placeholder: g.data.placeholder,
-  }));
-  const newsStories: Story[] = news.map((n) => ({
-    kind: 'news', title: n.data.title, href: `/news/${n.id}/`, external: false, date: n.data.updated ?? n.data.date,
-    label: NEWS_CATEGORIES[n.data.category], thumb: n.data.image ?? '/images/placeholders/news-lead.webp',
-    thumbWidth: 1600, thumbHeight: 900, placeholder: n.data.placeholder,
-  }));
+  // A post with a video uses that video's current YouTube thumbnail, so changing it on YouTube
+  // shows up here on the next rebuild. Posts without a video keep their own image.
+  const picture = async (d: { image?: string; youtubeId?: string; title: string }, fallback: string) => {
+    if (d.youtubeId) {
+      const v = await videoById(d.youtubeId, d.title);
+      return { thumb: v.thumb, thumbWidth: v.thumbWidth, thumbHeight: v.thumbHeight };
+    }
+    return { thumb: d.image ?? fallback, thumbWidth: 1600, thumbHeight: 900 };
+  };
+  const guideStories: Story[] = await Promise.all(guides.map(async (g) => ({
+    kind: 'guide' as const, title: g.data.title, href: `/guides/${g.id}/`, external: false, date: g.data.updated ?? g.data.date,
+    label: `Guide · ${GUIDE_CATEGORIES[g.data.category].label}`,
+    ...(await picture(g.data, `/images/placeholders/guide-${g.data.category}.webp`)),
+    placeholder: g.data.placeholder,
+  })));
+  const newsStories: Story[] = await Promise.all(news.map(async (n) => ({
+    kind: 'news' as const, title: n.data.title, href: `/news/${n.id}/`, external: false, date: n.data.updated ?? n.data.date,
+    label: NEWS_CATEGORIES[n.data.category],
+    ...(await picture(n.data, '/images/placeholders/news-lead.webp')),
+    placeholder: n.data.placeholder,
+  })));
 
   // Lead: newest long-form video, else the most-watched Short, else the best guide.
   const lead: Story | undefined = videos[0] ?? shorts[0] ?? guideStories[0];

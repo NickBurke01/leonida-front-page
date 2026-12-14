@@ -1,6 +1,7 @@
-# Every 48 hours: look at both YouTube channels (@Leonida-FP long form, @LeonidaFP Shorts) for a new upload.
-# The site only rebuilds when there IS a new video or Short; otherwise nothing happens.
-# Top Shorts rankings (the high performers) refresh with each rebuild.
+# Every 48 hours: look at both YouTube channels (@Leonida-FP long form, @LeonidaFP Shorts).
+# The site rebuilds when there IS a new video or Short, and also when the live site is more than
+# REFRESH_DAYS old, so view counts, thumbnails and the Top Shorts rankings stay current.
+# Otherwise nothing happens (each rebuild uses Netlify credits).
 name: Check YouTube for new uploads
 
 on:
@@ -32,6 +33,7 @@ jobs:
           SITE_URL: https://leonidafrontpage.com
           LONG_CHANNEL: UCYQrsIQpKIGQuLw9PMO68nw
           SHORTS_CHANNEL: UCDgujTykhKXMQbi8-mmuncQ
+          REFRESH_DAYS: '3'
         run: |
           set -u
           # Every 48 hours: scheduled runs only go ahead on even-numbered days since 1970 (manual runs always go).
@@ -47,6 +49,8 @@ jobs:
           LIVE=$(curl -fsSL --max-time 20 "$SITE_URL/latest.json" || echo '{}')
           LONG_LIVE=$(echo "$LIVE" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("long") or "")' 2>/dev/null || echo "")
           SHORTS_LIVE=$(echo "$LIVE" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("shorts") or "")' 2>/dev/null || echo "")
+          # How old the live site is, in hours (from the builtAt time it was built with).
+          AGE_H=$(echo "$LIVE" | python3 -c 'import json,sys,datetime as t; d=json.load(sys.stdin); b=t.datetime.fromisoformat(d["builtAt"].replace("Z","+00:00")); print(int((t.datetime.now(t.timezone.utc)-b).total_seconds()//3600))' 2>/dev/null || echo "")
 
           echo "Long form:  YouTube=${LONG_NOW:-none}  site=${LONG_LIVE:-none}"
           echo "Shorts:     YouTube=${SHORTS_NOW:-none}  site=${SHORTS_LIVE:-none}"
@@ -56,7 +60,11 @@ jobs:
               echo "Couldn't read either feed this time. Nothing to do."; exit 0
             fi
             if [ "$LONG_NOW" = "$LONG_LIVE" ] && [ "$SHORTS_NOW" = "$SHORTS_LIVE" ]; then
-              echo "No new uploads. Nothing to do."; exit 0
+              if [ -n "$AGE_H" ] && [ "$AGE_H" -ge $(( REFRESH_DAYS * 24 )) ]; then
+                echo "No new uploads, but the live site is ${AGE_H} hours old: refreshing views and thumbnails."
+              else
+                echo "No new uploads, and the site was rebuilt ${AGE_H:-?} hours ago. Nothing to do."; exit 0
+              fi
             fi
           else
             echo "Manual run: rebuilding on request."

@@ -4,7 +4,7 @@ description: "Placeholder for update coverage: what an update changes, what it m
 category: update
 date: 2026-11-25
 image: /images/placeholders/news-update.webp
-imageAlt: "Leonida Front Page update coverage placeholder artwork"
+imageAlt: "Leonida Frontpage update coverage placeholder artwork"
 placeholder: true
 ---
 

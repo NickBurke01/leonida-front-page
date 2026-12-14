@@ -4,7 +4,7 @@ description: "GTA 6 beginner tips that save you time and money: what to do first
 category: getting-started
 date: 2026-11-26
 image: /images/placeholders/guide-getting-started.webp
-imageAlt: "Leonida Front Page beginner guide placeholder artwork"
+imageAlt: "Leonida Frontpage beginner guide placeholder artwork"
 placeholder: true
 featured: true
 ---

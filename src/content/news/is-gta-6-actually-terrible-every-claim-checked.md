@@ -4,7 +4,7 @@ description: "Five videos call GTA 6 terrible, dying or a failure. We checked ev
 category: breakdown
 date: 2026-12-14
 image: /images/placeholders/news-update.webp
-imageAlt: "Leonida Front Page breakdown artwork"
+imageAlt: "Leonida Frontpage breakdown artwork"
 youtubeId: ovKpfZ4rubo
 placeholder: false
 draft: false
@@ -87,4 +87,4 @@ Watch the full breakdown above, and tell us in the comments which claim you thin
 
 ---
 
-*Leonida Front Page is an independent fan channel, not affiliated with Rockstar Games or Take-Two.*
+*Leonida Frontpage is an independent fan channel, not affiliated with Rockstar Games or Take-Two.*

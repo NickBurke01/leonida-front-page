@@ -42,7 +42,7 @@ const hasVideo = Boolean(d.youtubeId || long.longVideos.length);
       <h1>{d.title}</h1>
       <p class="art__lede">{d.description}</p>
       <p class="meta">
-        <span>By Leonida Front Page</span>
+        <span>By Leonida Frontpage</span>
         <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
         {d.updated && <span>Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
         {!d.placeholder && <span>{minutes} min read</span>}
@@ -55,7 +55,7 @@ const hasVideo = Boolean(d.youtubeId || long.longVideos.length);
       <div class="art__video" id="video">
         <FeaturedVideo videoId={d.youtubeId} title={d.title} compact />
         <p class="art__video-note">
-          {d.youtubeId ? 'Watch the full breakdown on Leonida Front Page.' : long.longVideos.length ? 'The latest edition from Leonida Front Page.' : 'The full breakdown arrives with the first long-form edition.'}
+          {d.youtubeId ? 'Watch the full breakdown on Leonida Frontpage.' : long.longVideos.length ? 'The latest edition from Leonida Frontpage.' : 'The full breakdown arrives with the first long-form edition.'}
         </p>
       </div>
 

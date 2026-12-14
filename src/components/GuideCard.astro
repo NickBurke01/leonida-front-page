@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { GUIDE_CATEGORIES, NEWS_CATEGORIES } from '~/config/site';
 import { formatDate, readingMinutes } from '~/lib/format';
 import Icon from './Icon.astro';
+import { videoById } from '~/lib/youtube';
 
 interface Props {
   entry: CollectionEntry<'guides'> | CollectionEntry<'news'>;
@@ -18,7 +19,10 @@ const category = isGuide
   : NEWS_CATEGORIES[d.category as keyof typeof NEWS_CATEGORIES];
 const minutes = readingMinutes(entry.body);
 const H = headingLevel;
-const image = d.image ?? (isGuide ? `/images/placeholders/guide-${d.category}.webp` : '/images/placeholders/news-lead.webp');
+// A post with a video shows that video's current YouTube thumbnail (refreshed on every rebuild).
+const image = d.youtubeId
+  ? (await videoById(d.youtubeId, d.title)).thumb
+  : d.image ?? (isGuide ? `/images/placeholders/guide-${d.category}.webp` : '/images/placeholders/news-lead.webp');
 ---
 <article class:list={['gc', `gc--${layout}`]} data-category={d.category} data-search={`${d.title} ${d.description} ${category}`.toLowerCase()}>
   <div class="gc__media">

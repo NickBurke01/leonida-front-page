@@ -1,10 +1,10 @@
 ---
-title: "Leonida Front Page Is Open"
-description: "The official site for Leonida Front Page: long-form GTA 6 guides and breakdowns, daily Shorts, and the news that matters, all in one place."
+title: "Leonida Frontpage Is Open"
+description: "The official site for Leonida Frontpage: long-form GTA 6 guides and breakdowns, daily Shorts, and the news that matters, all in one place."
 category: news
 date: 2026-11-26
 image: /images/placeholders/news-lead.webp
-imageAlt: "Leonida Front Page launch placeholder artwork"
+imageAlt: "Leonida Frontpage launch placeholder artwork"
 placeholder: true
 ---
 

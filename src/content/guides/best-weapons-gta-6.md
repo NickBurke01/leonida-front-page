@@ -4,7 +4,7 @@ description: "The best weapons in GTA 6 for every situation, where to get them, 
 category: weapons
 date: 2026-11-26
 image: /images/placeholders/guide-weapons.webp
-imageAlt: "Leonida Front Page weapons guide placeholder artwork"
+imageAlt: "Leonida Frontpage weapons guide placeholder artwork"
 placeholder: true
 ---
 
